@@ -101,5 +101,5 @@ Developed by Firever — Creator of WinUltix Pro and the Ultix system optimizati
 
 ### Coffee
 project is, and will be, free of charge. Instead, if you like it, you can buy me a coffee.<br>
-buymeacoffee.com/firever<br>
+https://buymeacoffee.com/firever<br>
 Thank you!
