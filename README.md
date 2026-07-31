@@ -22,29 +22,11 @@ Standard "Zero-Touch" scripts often force an automated disk wipe and lock you in
 
 AutoUltixed executes a multi-stage deployment pipeline using elevated `NT AUTHORITY\SYSTEM` privileges (`System_Prep.ps1`), administrative OOBE commands (`User_Setup.ps1`), and direct registry injections (`tweaki.reg`).
 
-+-----------------------------------------------------------------------------+
-|                      AUTOULTIXED DEPLOYMENT PIPELINE                        |
-+----------------------------------+------------------------------------------+
-| PHASE (PASS)                     | ACTION EXECUTED                          |
-+----------------------------------+------------------------------------------+
-| 1. PE / Setup                    | • Accept Eula                            |
-|                                  | • Manualy choose language                |
-|                                  | • Optional OEM BIOS override (ei.cfg)    |
-|                                  | • Manualy choose drive for installation  |
-+----------------------------------+------------------------------------------+
-| 2. Specialize (SYSTEM God-Mode)  | • Pre-emptive OneDrive kill              |
-|                                  | • Provisioned Appx Debloating            |
-|                                  | • Orphaned Framework Cleanup             |
-|                                  | • Features on Demand (FOD) stripping     |
-|                                  | • Kernel Services hard disable           |
-|                                  | • Scheduled Tasks pacification           |
-+----------------------------------+------------------------------------------+
-| 3. OOBE (Admin User Setup)       | • Custom Local Account prompt (BypassNRO)|
-|                                  | • TCP/IP Nagle's Algorithm disable       |
-|                                  | • Power & Hibernation optimization       |
-|                                  | • Registry privacy & Edge quarantine     |
-|                                  | • Clean Start Menu layout reset          |
-+----------------------------------+------------------------------------------+
+| Phase (Pass) | Action Executed |
+| :--- | :--- |
+| **1. PE / Setup** | • Accept EULA<br>• Manually choose language<br>• Optional OEM BIOS override (`ei.cfg`)<br>• Manually choose drive for installation |
+| **2. Specialize** *(SYSTEM God-Mode)* | • Pre-emptive OneDrive kill<br>• Provisioned Appx Debloating<br>• Orphaned Framework Cleanup<br>• Features on Demand (FOD) stripping<br>• Kernel Services hard disable<br>• Scheduled Tasks pacification |
+| **3. OOBE** *(Admin User Setup)* | • Custom Local Account prompt (`BypassNRO`)<br>• TCP/IP Nagle's Algorithm disable<br>• Power & Hibernation optimization<br>• Registry privacy & Edge quarantine<br>• Clean Start Menu layout reset |
 
 ### 1. Pre-Emptive OneDrive Neutralization
 Instead of waiting for OneDrive to install and then uninstalling it, AutoUltixed mounts the hidden `Default User` registry hive (`NTUSER.DAT`) and destroys the OneDrive setup trigger. **OneDrive never installs, zeroing out wasted RAM and CPU cycles.**
@@ -83,6 +65,7 @@ Purges default Start Menu database caches (`start.bin` / `start2.bin`) in `Local
 ### Step 2: Copy AutoUltixed Files
 Copy the contents of this repository directly to the **root** of your bootable USB flash drive:
 
+```text
 USB_DRIVE:\
 ├── sources\
 ├── Scripts\
@@ -91,6 +74,7 @@ USB_DRIVE:\
 │   └── tweaki.reg
 ├── autounattend.xml               <-- MUST be in the root directory!
 └── ... (other Windows installation files)
+```
 
 ### Step 3: Boot & Install
 1. Boot from the USB drive on your target machine.
@@ -116,6 +100,6 @@ Reversible Changes: Services and registry tweaks can be managed or reverted usin
 Developed by Firever — Creator of WinUltix Pro and the Ultix system optimization ecosystem.
 
 ### Coffee
-project is, and will be, free of charge. Instead, if you like it, you can buy me a coffee.
-buymeacoffee.com/firever
+project is, and will be, free of charge. Instead, if you like it, you can buy me a coffee.<br>
+buymeacoffee.com/firever<br>
 Thank you!
