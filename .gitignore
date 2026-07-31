@@ -15,7 +15,6 @@ err/
 
 # Wyniki działania skryptów (jeśli WinUltix generuje jakieś raporty po optymalizacji)
 *.csv
-*.xml
 *.json
 *.html
 
