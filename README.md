@@ -68,10 +68,11 @@ Copy the contents of this repository directly to the **root** of your bootable U
 ```text
 USB_DRIVE:\
 ├── sources\
+│   ├── ei.cfg                     <-- Optional, look at pro-tip below
 ├── Scripts\
-│   ├── System_Prep.ps1
-│   ├── User_Setup.ps1
-│   └── tweaki.reg
+│   ├── System_Prep.ps1            <-- main de-bloater
+│   ├── User_Setup.ps1             <-- user settings
+│   └── tweaki.reg                 <-- essential registry tweaks 
 ├── autounattend.xml               <-- MUST be in the root directory!
 └── ... (other Windows installation files)
 ```
