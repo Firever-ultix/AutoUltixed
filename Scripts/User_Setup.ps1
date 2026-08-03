@@ -49,4 +49,29 @@ if (Test-Path "$startStatePath\start2.bin") { Remove-Item -Path "$startStatePath
 Stop-Process -Name explorer -Force
 Start-Sleep -Seconds 2
 
+# ==========================================
+# PHASE 5: COMPREHENSIVE ORPHANED FRAMEWORK GARBAGE COLLECTION
+# Safely purges unused UWP frameworks from both the live user environment 
+# and the provisioned image, strictly protecting core system dependencies.
+# ==========================================
+
+# Bulletproof whitelist of essential Windows runtime & UI libraries
+$critical = "Microsoft.VCLibs|Microsoft.NET|Microsoft.UI.Xaml|Microsoft.WinJS|Microsoft.Services.Store|Microsoft.WindowsAppRuntime|Microsoft.WindowsAppSDK|Microsoft.Graphics.Canvas|Microsoft.DirectX|Microsoft.AIFabric|Microsoft.Windows.AugLoop"
+
+# 1. (Live User Packages)
+$installedFrameworks = Get-AppxPackage -AllUsers | Where-Object { $_.Name -match "Framework" }
+foreach ($framework in $installedFrameworks) { 
+    if ($framework.Name -notmatch $critical) { 
+        Remove-AppxPackage -Package $framework.PackageFullName -AllUsers -ErrorAction SilentlyContinue
+    } 
+}
+
+# 2. (Provisioned Image for future profiles)
+$provisionedFrameworks = Get-AppxProvisionedPackage -Online | Where-Object { $_.DisplayName -match "Framework" }
+foreach ($prov in $provisionedFrameworks) { 
+    if ($prov.DisplayName -notmatch $critical) { 
+        Remove-AppxProvisionedPackage -Online -PackageName $prov.PackageName -ErrorAction SilentlyContinue
+    } 
+}
+
 gpupdate /force

@@ -25,8 +25,8 @@ AutoUltixed executes a multi-stage deployment pipeline using elevated `NT AUTHOR
 | Phase (Pass) | Action Executed |
 | :--- | :--- |
 | **1. PE / Setup** | • Accept EULA<br>• Manually choose language<br>• Optional OEM BIOS override (`ei.cfg`)<br>• Manually choose drive for installation |
-| **2. Specialize** *(SYSTEM God-Mode)* | • Pre-emptive OneDrive kill<br>• Provisioned Appx Debloating<br>• Orphaned Framework Cleanup<br>• Features on Demand (FOD) stripping<br>• Kernel Services hard disable<br>• Scheduled Tasks pacification |
-| **3. OOBE** *(Admin User Setup)* | • Custom Local Account prompt (`BypassNRO`)<br>• TCP/IP Nagle's Algorithm disable<br>• Power & Hibernation optimization<br>• Registry privacy & Edge quarantine<br>• Clean Start Menu layout reset |
+| **2. Specialize** *(SYSTEM God-Mode)* | • Pre-emptive OneDrive kill<br>• Provisioned Appx Debloating<br>• Features on Demand (FOD) stripping<br>• Kernel Services hard disable<br>• Scheduled Tasks pacification |
+| **3. OOBE** *(Admin User Setup)* | • Custom Local Account prompt (`BypassNRO`)<br>• TCP/IP Nagle's Algorithm disable<br>• Power & Hibernation optimization<br>• Registry privacy & Edge quarantine<br>• Clean Start Menu layout reset<br>• Comprehensive Framework Garbage Collection |
 
 ### 1. Pre-Emptive OneDrive Neutralization
 Instead of waiting for OneDrive to install and then uninstalling it, AutoUltixed mounts the hidden `Default User` registry hive (`NTUSER.DAT`) and destroys the OneDrive setup trigger. **OneDrive never installs, zeroing out wasted RAM and CPU cycles.**

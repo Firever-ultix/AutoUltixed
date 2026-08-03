@@ -32,21 +32,7 @@ foreach ($app in $appxToRemove) {
 }
 
 # ==========================================
-# PHASE 3: ORPHANED FRAMEWORK GARBAGE COLLECTION
-# Scans and safely removes unused UWP frameworks left behind after bloatware removal,
-# keeping critical system UI libraries intact.
-# ==========================================
-
-$critical = "Microsoft.VCLibs|Microsoft.NET.Native|Microsoft.UI.Xaml|Microsoft.WinJS|Microsoft.Services.Store|Microsoft.WindowsAppRuntime|Microsoft.AIFabric|Microsoft.Windows.AugLoop"
-$provisioned = Get-AppxProvisionedPackage -Online
-foreach ($prov in $provisioned) { 
-    if ($prov.DisplayName -match "Framework" -and $prov.DisplayName -notmatch $critical) { 
-        Remove-AppxProvisionedPackage -Online -PackageName $prov.PackageName -ErrorAction SilentlyContinue
-    } 
-}
-
-# ==========================================
-# PHASE 4: FEATURES ON DEMAND (FOD) REMOVAL
+# PHASE 3: FEATURES ON DEMAND (FOD) REMOVAL
 # Uninstalls obsolete built-in Windows components (e.g., WordPad, VBScript, legacy IE).
 # ==========================================
 
@@ -64,7 +50,7 @@ Remove-WindowsCapability -Online -Name $_.Name -ErrorAction SilentlyContinue
 }
 
 # ==========================================
-# PHASE 5: KERNEL SERVICES CONFIGURATION
+# PHASE 4: KERNEL SERVICES CONFIGURATION
 # Hard disables telemetry/bloatware (4) and sets gaming/media dependencies to Manual (3).
 # ==========================================
 # 1. Services to HARD DISABLE (Start = 4) - Telemetry, scanning, and unnecessary bloat
@@ -104,7 +90,7 @@ $servicesToDisable = @(
     "PhoneSvc",
     "icssvc",
     "WwanSvc",
-    "SharedAccess"
+    "SharedAccess",
 
     # --- 6. Edge Background Services ---
     "edgeupdate",
@@ -114,7 +100,7 @@ $servicesToDisable = @(
     "WSearch",
     "MapsBroker",
     "RetailDemo",
-    "dmwappushservice",
+    "dmwappushservice"
 )
 foreach ($service in $servicesToDisable) {
 $regPath = "HKLM:\SYSTEM\CurrentControlSet\Services\$service"
@@ -141,7 +127,7 @@ foreach ($service in $servicesToManual) {
 }
 
 # ==========================================
-# PHASE 6: SCHEDULED TASKS PACIFICATION
+# PHASE 5: SCHEDULED TASKS PACIFICATION
 # Disables hidden diagnostic, telemetry, and background update tasks
 # to prevent sudden I/O spikes and stuttering during gameplay.
 # ==========================================
@@ -161,3 +147,5 @@ $tasksToDisable = @(
 foreach ($taskPath in $tasksToDisable) {
     Get-ScheduledTask | Where-Object TaskPath -like $taskPath | Disable-ScheduledTask -ErrorAction SilentlyContinue
 }
+
+exit 0
