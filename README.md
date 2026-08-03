@@ -100,7 +100,7 @@ Reversible Changes: Services and registry tweaks can be managed or reverted usin
 
 Developed by Firever — Creator of WinUltix Pro and the Ultix system optimization ecosystem.
 
-### Coffee
+## ☕ Coffee
 project is, and will be, free of charge. Instead, if you like it, you can buy me a coffee.<br>
 https://buymeacoffee.com/firever<br>
 Thank you!
