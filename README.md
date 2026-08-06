@@ -6,7 +6,6 @@
 > 
 > *Note: A lightweight **Office/Productivity Edition** of AutoUltixed is currently in development for enterprise and work environments.*
 
----
 
 ## 🎯 Why AutoUltixed? (Lite-Touch Philosophy)
 
@@ -15,8 +14,6 @@ Standard "Zero-Touch" scripts often force an automated disk wipe and lock you in
 * **You control the edition:** Compatible with both **Windows 11/10 Home and Pro**.
 * **You control the user profile:** No hardcoded usernames! AutoUltixed automatically bypasses online Microsoft Account requirements (`BypassNRO`) and prompts you to type your own custom local account name during OOBE.
 * **Zero-Day Debloat & Absolute Transparency:** Everything else—Appx stripping, FOD removal, kernel tweaks, and network latency tuning—is 100% automated. Best of all, you are kept informed with a real-time, dynamic Splash Screen GUI on your first desktop boot.
-
----
 
 ## 🛠️ Under the Hood (Optimization Phases)
 
@@ -57,7 +54,6 @@ Injects global MDM/GPO privacy policies that disable Windows advertising IDs, Co
 
 ### 8. Clean Start Menu Layout Reset
 Purges default Start Menu database caches (`start.bin` / `start2.bin`) in `LocalState` and restarts the Windows Shell, greeting you with a responsive, clutter-free Start Menu.
----
 
 ## 🚀 Installation & Usage Guide
 
@@ -104,6 +100,6 @@ Reversible Changes: Services and registry tweaks can be managed or reverted usin
 Developed by Firever — Creator of WinUltix Pro and the Ultix system optimization ecosystem.
 
 ## ☕ Coffee
-project is, and will be, free of charge. Instead, if you like it, you can buy me a coffee.<br>
+Project is, and will be, free of charge. Instead, if you like it, you can buy me a coffee.<br>
 https://buymeacoffee.com/firever<br>
 Thank you!
