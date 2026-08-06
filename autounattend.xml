@@ -38,11 +38,39 @@ PHASE 2: SYSTEM SPECIALIZE (God-Mode System Prep Execution)
                 <Order>1</Order>
                 <Path>cmd /c reg add "HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\OOBE" /v BypassNRO /t REG_DWORD /d 1 /f</Path>
             </RunSynchronousCommand>
-
-            <!-- Execute AutoUltixed Kernel & Appx Cleanup -->
+            
+            <!-- 2. OneDrive policy -->
             <RunSynchronousCommand wcm:action="add">
                 <Order>2</Order>
-                <CommandLine>cmd.exe /c "FOR %i IN (D E F G H I J K L M N O P Q R S T U V W X Y Z) DO IF EXIST %i:\Scripts\System_Prep.ps1 (powershell.exe -NoProfile -ExecutionPolicy Bypass -File %i:\Scripts\System_Prep.ps1)"</CommandLine>
+                <Path>cmd /c reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows\OneDrive" /v DisableFileSyncNGSC /t REG_DWORD /d 1 /f</Path>
+            </RunSynchronousCommand>
+
+            <!-- 3-5. Remove OneDrive from System32 -->
+            <RunSynchronousCommand wcm:action="add">
+                <Order>3</Order>
+                <Path>cmd /c "if exist %SystemRoot%\System32\OneDriveSetup.exe takeown /f %SystemRoot%\System32\OneDriveSetup.exe /a"</Path>
+            </RunSynchronousCommand>
+            <RunSynchronousCommand wcm:action="add">
+                <Order>4</Order>
+                <Path>cmd /c "if exist %SystemRoot%\System32\OneDriveSetup.exe icacls %SystemRoot%\System32\OneDriveSetup.exe /grant Administrators:F /c /l /q"</Path>
+            </RunSynchronousCommand>
+            <RunSynchronousCommand wcm:action="add">
+                <Order>5</Order>
+                <Path>cmd /c "if exist %SystemRoot%\System32\OneDriveSetup.exe del /f /q %SystemRoot%\System32\OneDriveSetup.exe"</Path>
+            </RunSynchronousCommand>
+            
+            <!-- 6-8. Remove OneDrive from SysWOW64 -->
+            <RunSynchronousCommand wcm:action="add">
+                <Order>6</Order>
+                <Path>cmd /c "if exist %SystemRoot%\SysWOW64\OneDriveSetup.exe takeown /f %SystemRoot%\SysWOW64\OneDriveSetup.exe /a"</Path>
+            </RunSynchronousCommand>
+            <RunSynchronousCommand wcm:action="add">
+                <Order>7</Order>
+                <Path>cmd /c "if exist %SystemRoot%\SysWOW64\OneDriveSetup.exe icacls %SystemRoot%\SysWOW64\OneDriveSetup.exe /grant Administrators:F /c /l /q"</Path>
+            </RunSynchronousCommand>
+            <RunSynchronousCommand wcm:action="add">
+                <Order>8</Order>
+                <Path>cmd /c "if exist %SystemRoot%\SysWOW64\OneDriveSetup.exe del /f /q %SystemRoot%\SysWOW64\OneDriveSetup.exe"</Path>
             </RunSynchronousCommand>
         </RunSynchronous>
     </component>
@@ -68,16 +96,16 @@ PHASE 3: OOBE SYSTEM (Local Account, UI Tweaks & Environment Setup)
         </OOBE>
 
         <FirstLogonCommands>
-            <!-- Apply AutoUltixed Registry Tweaks -->
+            <!-- Apply AutoUltixed Registry Tweaks (PowerShell Native) -->
             <SynchronousCommand wcm:action="add">
                 <Order>1</Order>
-                <CommandLine>cmd.exe /c "FOR %i IN (D E F G H I J K L M N O P Q R S T U V W X Y Z) DO IF EXIST %i:\Scripts\tweaki.reg (reg.exe import %i:\Scripts\tweaki.reg)"</CommandLine>
+                <CommandLine>powershell.exe -NoProfile -Command "foreach($d in (Get-PSDrive -PSProvider FileSystem)){ $p = Join-Path $d.Root 'Scripts\tweaki.reg'; if(Test-Path $p){ Start-Process reg.exe -ArgumentList 'import', $p -Wait } }; exit 0"</CommandLine>
             </SynchronousCommand>
 
-            <!-- Execute AutoUltixed User Environment Setup -->
+            <!-- Execute AutoUltixed User Environment Setup (Stealth Mode) -->
             <SynchronousCommand wcm:action="add">
                 <Order>2</Order>
-                <CommandLine>cmd.exe /c "FOR %i IN (D E F G H I J K L M N O P Q R S T U V W X Y Z) DO IF EXIST %i:\Scripts\User_Setup.ps1 (powershell.exe -NoProfile -ExecutionPolicy Bypass -File %i:\Scripts\User_Setup.ps1)"</CommandLine>
+                <CommandLine>powershell.exe -NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -Command "foreach($d in (Get-PSDrive -PSProvider FileSystem)){ $p = Join-Path $d.Root 'Scripts\User_Setup.ps1'; if(Test-Path $p){ Start-Process powershell.exe -ArgumentList '-NoProfile', '-WindowStyle', 'Hidden', '-ExecutionPolicy', 'Bypass', '-File', $p -Wait } }; exit 0"</CommandLine>
             </SynchronousCommand>
         </FirstLogonCommands>
     </component>
