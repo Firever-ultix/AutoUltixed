@@ -3,11 +3,11 @@
 ====================================================================
 PROJECT: AutoUltixed (Ultimate AutoUnattend for Gaming Machines)
 AUTHOR: Firever
-VERSION: 1.0.0
+VERSION: 1.1.0 (26H2 Ready)
 URL: https://github.com/Firever-ultix
-DESCRIPTION: Lite-Touch Installation (LTI) script for Windows 10/11.
-             Automates OOBE, forces local account (BypassNRO), and
-             executes the AutoUltixed optimization ecosystem.
+DESCRIPTION: I provide a Lite-Touch Installation (LTI) pipeline for Windows 10/11.
+             I automate OOBE, force a local account (BypassNRO), destroy OneDrive
+             preemptively, and execute the AutoUltixed optimization ecosystem.
 ====================================================================
 -->
 <unattend xmlns="urn:schemas-microsoft-com:unattend" xmlns:wcm="http://schemas.microsoft.com/WMIConfig/2002/State">
@@ -33,13 +33,13 @@ PHASE 2: SYSTEM SPECIALIZE (God-Mode System Prep Execution)
 <settings pass="specialize">
     <component name="Microsoft-Windows-Deployment" processorArchitecture="amd64" publicKeyToken="31bf3856ad364e35" language="neutral" versionScope="nonSxS">
         <RunSynchronous>
-            <!-- Bypass network requirement for local account -->
+            <!-- 1. Bypass network requirement for local account -->
             <RunSynchronousCommand wcm:action="add">
                 <Order>1</Order>
                 <Path>cmd /c reg add "HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\OOBE" /v BypassNRO /t REG_DWORD /d 1 /f</Path>
             </RunSynchronousCommand>
             
-            <!-- 2. OneDrive policy -->
+            <!-- 2. OneDrive policy quarantine -->
             <RunSynchronousCommand wcm:action="add">
                 <Order>2</Order>
                 <Path>cmd /c reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows\OneDrive" /v DisableFileSyncNGSC /t REG_DWORD /d 1 /f</Path>
@@ -72,6 +72,21 @@ PHASE 2: SYSTEM SPECIALIZE (God-Mode System Prep Execution)
                 <Order>8</Order>
                 <Path>cmd /c "if exist %SystemRoot%\SysWOW64\OneDriveSetup.exe del /f /q %SystemRoot%\SysWOW64\OneDriveSetup.exe"</Path>
             </RunSynchronousCommand>
+
+            <!-- 9-11. Strip OneDriveSetup trigger from Default User Hive (SFC-Resilient) -->
+            <RunSynchronousCommand wcm:action="add">
+                <Order>9</Order>
+                <Path>cmd /c reg load "HKU\UltixDefault" "%SystemDrive%\Users\Default\NTUSER.DAT"</Path>
+            </RunSynchronousCommand>
+            <RunSynchronousCommand wcm:action="add">
+                <Order>10</Order>
+                <Path>cmd /c reg delete "HKU\UltixDefault\Software\Microsoft\Windows\CurrentVersion\Run" /v OneDriveSetup /f</Path>
+            </RunSynchronousCommand>
+            <RunSynchronousCommand wcm:action="add">
+                <Order>11</Order>
+                <Path>cmd /c reg unload "HKU\UltixDefault"</Path>
+            </RunSynchronousCommand>
+
         </RunSynchronous>
     </component>
 </settings>

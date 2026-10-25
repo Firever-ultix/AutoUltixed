@@ -1,105 +1,134 @@
+> 🔗 **Part of the Ultix Ecosystem:**
+> Looking for a clean, pre-debloated Windows 11 ISO deployment? You are at **[AutoUltixed](https://github.com/Firever-ultix/AutoUltixed)**.
+> Looking for live post-install hardware & OS tuning? Check out **[WinUltix Pro](https://github.com/Firever-ultix/WinUltix)**.
+
+
 # ⚡ AutoUltixed — Ultimate AutoUnattend for Gaming Machines
 
-**AutoUltixed** is a high-performance, Lite-Touch Installation (LTI) deployment ecosystem for Windows 10 and Windows 11. It is designed to strip away OS bloatware, aggressive telemetry, and background latency drivers *before* you even reach the desktop.
+**AutoUltixed** is a high-performance, Lite-Touch Installation (LTI) deployment architecture I built for Windows 11 (24H2 / 25H2 / 26H2) and Windows 10 (22H2). I designed it to strip away OS bloatware, aggressive telemetry, and background latency drivers *before* you even reach the desktop—using 100% transparent, native scripts on top of an untouched Microsoft ISO.
 
-> **Part of the Ultix Universe:** AutoUltixed is the deployment sibling to **[WinUltix Pro](https://github.com/Firever-ultix)**. While WinUltix Pro optimizes existing Windows installations, AutoUltixed bakes those same hardcore optimizations directly into your OS installation process out-of-the-box.
-> 
-> *Note: A lightweight **Office/Productivity Edition** of AutoUltixed is currently in development for enterprise and work environments.*
+---
 
+## 🎯 Why I Built AutoUltixed (The Lite-Touch Philosophy)
 
-## 🎯 Why AutoUltixed? (Lite-Touch Philosophy)
+Third-party "custom ISOs" are security black boxes that break Windows Update (CBS/WinSxS corruption), while standard "Zero-Touch" XML scripts often wipe the wrong drive or hardcode user profiles. **I engineered AutoUltixed differently:**
 
-Standard "Zero-Touch" scripts often force an automated disk wipe and lock you into a specific Windows language or edition. **AutoUltixed is built differently:**
-* **You control the disk:** It pauses at the partition screen so you never accidentally wipe the wrong drive.
-* **You control the edition:** Compatible with both **Windows 11/10 Home and Pro**.
-* **You control the user profile:** No hardcoded usernames! AutoUltixed automatically bypasses online Microsoft Account requirements (`BypassNRO`) and prompts you to type your own custom local account name during OOBE.
-* **Zero-Day Debloat & Absolute Transparency:** Everything else—Appx stripping, FOD removal, kernel tweaks, and network latency tuning—is 100% automated. Best of all, you are kept informed with a real-time, dynamic Splash Screen GUI on your first desktop boot.
+* **You control the disk:** I pause the setup at the partition screen so you never accidentally wipe a secondary storage drive.
+* **You control the edition:** Fully compatible with both **Windows 11/10 Home and Pro** (with optional `ei.cfg` BIOS OEM key bypass).
+* **You control the user profile:** No hardcoded usernames or passwords. I automatically bypass online Microsoft Account enforcement (`BypassNRO`) and let you type your own local account name during OOBE.
+* **Zero-Day Debloat & Visual Transparency:** Everything else—Appx stripping, FOD removal, kernel scheduling tweaks, Start Menu binary injection, and network latency tuning—is 100% automated. You can track the entire process via a real-time, TopMost .NET Splash Screen GUI on your first desktop boot.
 
-## 🛠️ Under the Hood (Optimization Phases)
+---
 
-AutoUltixed executes a highly synchronized deployment pipeline bypassing native Windows restrictions using administrative OOBE commands (`User_Setup.ps1`), direct registry injections (`tweaki.reg`), and Windows setup configuration (`autounattend.xml`).
+## 🛠️ Under the Hood (Optimization Pipeline)
 
-| Phase (Pass) | Action Executed |
+I execute a synchronized, multi-pass deployment pipeline that respects Component-Based Servicing (CBS) integrity while bypassing Windows 11 OOBE self-healing mechanisms.
+
+| Phase (Pass) | Technical Actions Executed |
 | :--- | :--- |
-| **1. PE / Setup** | • Accept EULA<br>• Manually choose language<br>• Optional OEM BIOS override (`ei.cfg`)<br>• Manually choose drive for installation |
-| **2. Specialize** *(Pre-Emptive Strikes)* | • `BypassNRO` Injection<br>• OneDrive Policy Quarantine<br>• **Scorched Earth:** Physical destruction of `OneDriveSetup.exe` in `System32` & `SysWOW64` using `takeown` / `icacls`. |
-| **3. OOBE** *(Stealth Triggers)* | • Suppresses unnecessary MS dialogues<br>• Imports core registry tweaks (`tweaki.reg`)<br>• Arms the PowerShell execution bypass (`User_Setup.ps1`). |
-| **4. Desktop** *(Dynamic GUI & Reboot)*| • Waits for the desktop shell (`FirstLogonAnim` exit)<br>• Renders a dynamic .NET Progress Bar UI<br>• Executes Appx Debloat, FOD Removal & Kernel tweaks<br>• Automatically restarts the PC to apply all changes. |
+| **1. PE / Setup** | • Accepts EULA automatically.<br>• Leaves language and partition selection under your manual control.<br>• Optional OEM BIOS license key override (`ei.cfg`). |
+| **2. Specialize** *(Pre-Emptive Strikes)* | • Injects `BypassNRO = 1` to enforce offline local account creation.<br>• Applies OneDrive policy quarantine (`DisableFileSyncNGSC = 1`).<br>• **Scorched Earth OneDrive Removal:** Takes ownership (`takeown`/`icacls`) from `TrustedInstaller` and deletes `OneDriveSetup.exe` from `System32` & `SysWOW64`.<br>• Mounts `C:\Users\Default\NTUSER.DAT` and strips the `OneDriveSetup` autorun trigger directly from the Default User hive (100% resilient to `sfc /scannow`). |
+| **3. OOBE** *(Stealth Triggers)* | • Suppresses EULA, OEM registration, wireless setup, and online account screens.<br>• Imports core low-level registry optimizations (`tweaki.reg`).<br>• Launches `User_Setup.ps1` in hidden execution bypass mode. |
+| **4. Desktop** *(Dynamic GUI & Reboot)*| • Deterministically waits for `FirstLogonAnim` teardown and active Explorer shell.<br>• Renders a native .NET Windows Forms progress bar UI (`TopMost`).<br>• Executes Appx debloat, physical `start2.bin` Start Menu injection, CIM network tuning, FOD stripping, and kernel service lockdown.<br>• Enforces `GameConfigStore` FSE flags and triggers a clean system reboot. |
 
-### 1. Pre-Emptive OneDrive Neutralization (Specialize Phase)
-Instead of waiting for OneDrive to install and then uninstalling it, AutoUltixed intercepts the process during the `specialize` phase. It automatically takes ownership of the native installer files directly in the Windows core directories and deletes them. **OneDrive never installs, zeroing out wasted RAM and saving over 400MB of profile space.**
+---
 
-### 2. The AutoUltixed Splash Screen
-Gone are the days of staring at a blank desktop wondering if a background script is still running. Once the OOBE finishes, AutoUltixed locks a professional, always-on-top .NET progress bar to the center of your screen, showing you exactly which Bloatware packages and Features on Demand (FOD) are being eradicated in real-time. Once it hits 100%, it prompts for a clean system reboot.
+## 🔬 Key Engineering Highlights
 
-### 3. Aggressive (Game-Safe) Appx Debloating
-Removes pre-installed bloatware, OEM junk (McAfee, Lenovo, Dell, HP), and sponsored placeholders directly from the Windows installation image.
-* *Game-Safe Guarantee:* Critical multiplayer login frameworks (`XboxGameCallableUI` and `XboxIdentityProvider`) are strictly preserved so Steam and Game Pass titles work flawlessly.
+### 1. Pre-Emptive OneDrive Neutralization (Specialize + Default Hive Lock)
+Instead of waiting for OneDrive to unpack itself during first logon and uninstalling it afterward, I intercept it during the `specialize` phase. I strip `TrustedInstaller` permissions and delete the native binaries from `System32` and `SysWOW64`, then purge the run trigger directly from the `Default` user registry hive. **OneDrive never executes, saving over 430 MB in `%LOCALAPPDATA%` and zeroing out background sync overhead.**
 
-### 4. Orphaned Framework Garbage Collection
-When 40+ default apps are stripped from an image, they leave behind unused UWP dependency frameworks. AutoUltixed automatically scans and purges these orphaned libraries while protecting core UI components (`Microsoft.UI.Xaml`, `VCLibs`).
+### 2. Real-Time .NET Splash Screen UI
+Instead of leaving you staring at a frozen desktop wondering if background scripts are still running, I wait for the `FirstLogonAnim` OOBE process to finish and lock a native `.NET Windows Forms` progress bar to the center of the screen. Using `[System.Windows.Forms.Application]::DoEvents()`, I smoothly scale the heaviest operations—20% to 60% for Appx debloating and 70% to 90% for FOD removal—displaying the exact package being removed in real time.
 
-### 5. Kernel Services & Scheduled Tasks Lockdown
-Hard-disables over 30 background services and 12 scheduled task paths at the registry level, targeting:
-* **Telemetry & Diagnostics:** `DiagTrack`, `Customer Experience Improvement Program`.
-* **AI & Background Scraping:** Windows AI (`Recall`, `ClickToDo`), background usage reporting.
-* **Unnecessary Hardware Overheads:** Print Spooler, Fax, Biometrics, and offline Maps.
-*(Note: OOBE Self-Healing is bypassed by enforcing these values at the very end of the desktop setup phase).*
+### 3. Aggressive (Game-Safe) Appx Debloating & Framework GC
+I strip 40+ pre-installed bloatware packages (including Copilot, Recall/AI components, Widgets, Clipchamp, StickyNotes, and OEM pre-loads) from both the active profile and the provisioned OS image (`Remove-AppxProvisionedPackage`), followed by an Orphaned Framework Garbage Collector.
+* **Game-Safe Whitelist:** I strictly preserve `XboxGameCallableUI`, `XboxIdentityProvider`, and `PeopleExperienceHost`, ensuring Xbox Game Pass, Steam cross-play, and multiplayer authentication work out-of-the-box.
+* **Runtime Whitelist:** Core dependencies (`VCLibs`, `.NET`, `UI.Xaml`, `WindowsAppRuntime`, `DirectX`) remain untouched.
 
-### 6. Network Latency Tuning (Ping Optimizer)
-Modifies TCP/IP stack parameters across all active network adapters by disabling **Nagle's Algorithm** (`TcpAckFrequency = 1` and `TCPNoDelay = 1`). This eliminates small-packet queuing, reducing latency in competitive multiplayer games.
+### 4. Hardware-Safe Features on Demand (FOD) Stripping
+I remove unnecessary Windows Capabilities (Steps Recorder, Fax, WordPad, Legacy WMP, QuickAssist, Handwriting/Speech telemetry) while **strictly preserving `VBSCRIPT` and `WMIC`**. Removing those two legacy components breaks hardware chipset installers (such as `AMD_Chipset_Software.exe` on AM4/AM5 motherboards). Keeping them ensures 100% driver installer compatibility.
 
-### 7. Edge Quarantine & Privacy Shield
-Injects global MDM/GPO privacy policies that disable Windows advertising IDs, Cortana, implicit inking data harvesting, and background startup boost for Microsoft Edge.
+### 5. Native On-The-Fly Start Menu Compilation (24H2 / 25H2 / 26H2 Ready)
+In Windows 11 24H2/25H2/26H2, Microsoft updated `StartTileData.dll` to ignore local `ConfigureStartPins` registry policies unless the machine has an active MDM/Intune session in `HKLM\SOFTWARE\Microsoft\Enrollments`, leaving 13 gray placeholder tiles in the Start Menu.
+Instead of relying on static external `.bin` files that can break across OS builds, I engineered a self-contained native compiler in `Phase 7`:
+1. I register a temporary spoofed MDM Enrollment context (`HKLM\SOFTWARE\Microsoft\Enrollments`) and PolicyManager provider with a clean 3-icon JSON payload (`Microsoft Edge`, `Windows Settings`, `File Explorer`).
+2. I purge `CloudStore` caches and terminate `explorer.exe` + `StartMenuExperienceHost.exe` to release all in-memory locks on `StartTileData.dll`.
+3. I invoke the native COM `IApplicationActivationManager` (`CLSID 45BA127D-10A8-46EA-8AB7-56EA9078943C`) to wake `StartMenuExperienceHost` in the background, forcing Windows to **natively compile a clean `start2.bin` binary on the fly**.
+4. Once compiled, I strip all temporary MDM locks so you can freely pin/unpin apps, stamp the `HKCU:\Software\WinUltix\StartMenuClearedSize` audit signature for **WinUltix Pro**, and provision `C:\Users\Default`.
 
-### 8. Clean Start Menu Layout Reset
-Purges default Start Menu database caches (`start.bin` / `start2.bin`) in `LocalState` and restarts the Windows Shell, greeting you with a responsive, clutter-free Start Menu.
+### 6. Low-Level CPU Scheduler, DWM & DirectStorage Optimization
+* **CPU Quantum Tuning (`Win32PrioritySeparation = 0x26`):** I configure the kernel scheduler for **Short, Fixed quantums with a true 3:1 foreground priority boost** (correcting the common `0x28` bitmask misconception that yields a 1:1 ratio), minimizing 1% / 0.1% low frame-time variance on AMD Ryzen X3D and modern Intel architectures.
+* **Fullscreen Optimizations (Bypassing DWM Reset):** Because Desktop Window Manager (DWM) resets `GameConfigStore` keys during initial GPU driver initialization, I enforce `GameDVR_Enabled = 0`, `GameDVR_FSEBehavior = 2`, and `GameDVR_FSEBehaviorMode = 2` at the very end of `Phase X` in `User_Setup.ps1`.
+* **DirectStorage (`BypassIO`) Safe:** I disable `SysMain` and `WSearch` to eliminate background NVMe I/O thrashing without interfering with the Windows 11 `BypassIO` storage stack (`volmgr.sys` -> `stornvme.sys`).
+
+### 7. CIM Network Stack & NDIS Offload Tuning
+Using native CIM (`Get-NetAdapter -Physical`), I configure all physical network controllers—even if they are disconnected/offline during OOBE:
+* Disables **Nagle's Algorithm** (`TcpAckFrequency = 1`, `TCPNoDelay = 1`, `TcpDelAckTicks = 0`).
+* Disables hardware **Receive Segment Coalescing (RSC)** (`Disable-NetAdapterRsc -IPv4 -IPv6`) on 2.5GbE/10GbE NICs (Intel I225/I226, Realtek RTL8125) to eliminate hardware packet buffering spikes.
+
+---
 
 ## 🚀 Installation & Usage Guide
 
 ### Step 1: Create a Bootable Windows USB
-1. Download your official Windows 10 or Windows 11 ISO from Microsoft.
-2. Flash the ISO to a USB flash drive using [Rufus](https://rufus.ie/) or the Windows Media Creation Tool.
-   * *Note: If using Rufus, you can uncheck Rufus's built-in unattended tweaks, as AutoUltixed handles everything natively.*
+1. Download an official, untouched Windows 11 (24H2/25H2/26H2) or Windows 10 (22H2) ISO from Microsoft.
+2. Flash the ISO to a USB drive using [Rufus](https://rufus.ie/) or the official Media Creation Tool.
+   * *Note: In Rufus, leave all Rufus-specific unattended checkboxes unchecked—AutoUltixed handles everything natively.*
 
-### Step 2: Copy AutoUltixed Files
-Copy the contents of this repository directly to the **root** of your bootable USB flash drive:
+### Step 2: Copy AutoUltixed Files to the USB Root
+Copy the files from this repository directly onto your bootable USB flash drive. 
 
 ```text
 USB_DRIVE:\
 ├── sources\
-│   ├── ei.cfg                     <-- Optional, look at pro-tip below
+│   └── ei.cfg                     <-- Optional: unlocks Edition selection (Home/Pro)
 ├── Scripts\
-│   ├── User_Setup.ps1             <-- Core Debloat & GUI Script
-│   └── tweaki.reg                 <-- Essential registry tweaks 
-├── autounattend.xml               <-- MUST be in the root directory!
-└── ... (other Windows installation files)
+│   ├── User_Setup.ps1             <-- Core Debloat, Native Start Compiler & .NET GUI
+│   └── tweaki.reg                 <-- Low-level Registry & Kernel Scheduler Tweaks
+├── autounattend.xml               <-- MUST be placed in the root directory of the USB!
+└── ... (standard Windows installation files)
 ```
 
 ### Step 3: Boot & Install
-1. Boot from the USB drive on your target machine.
-2. Select your target disk/partition and optionally choose Win version(home, pro etc.)
-3. Sit back. Windows will install, while bypass online Microsoft account requirements enter your local user name, and boot to the desktop.
-* *DO NOT touch the mouse or keyboard. The AutoUltixed Splash Screen will appear on your desktop, finalize the optimization, and reboot your PC automatically. Then you should install the newest drivers for chipset, gpu, lan/wifi adapter and sound card.*
 
-## 💡 Pro Tip: Overriding BIOS OEM Keys (ei.cfg)
-If you are installing Windows on a laptop or pre-built PC (Dell, Lenovo, HP), the Windows installer may automatically detect the embedded Windows Home license key in your motherboard's BIOS and lock you out of selecting Windows Pro.
+1. Boot your target PC from the USB flash drive.
+2. Select your language, Windows edition, and target NVMe/SSD partition.
+3. During OOBE, type your desired local account username when prompted.
+4. **Hands off the mouse and keyboard!** Once the desktop loads, the **AutoUltixed Splash Screen** will appear, execute all optimization phases, and prompt you to click **OK** for a clean reboot.
+5. After the reboot, install your latest chipset, GPU, audio, and LAN/Wi-Fi drivers.
 
-To bypass your motherboard's BIOS key and unlock the full Windows Edition selection menu:
-1. Navigate to the /Optional/ folder in this repository.
-2. Copy the ei.cfg file.
-3. Paste it into the \sources\ folder on your bootable USB drive (USB_DRIVE:\sources\ei.cfg).
-4. Boot the installer—you will now be able to choose between Home, Pro, and Education editions freely.
+---
 
-## 🛡️ Compatibility & Safety
-Windows Editions: Fully tested on Windows 11 (25H2) and Windows 10 (22H2) — Home and Pro.
-Anti-Cheat Safe: Does not modify core NTFS kernel structures, hypervisor security signatures, or secure boot files. 100% compatible with Vanguard, EasyAntiCheat, and Ricochet.
-Reversible Changes: Services and registry tweaks can be managed or reverted using WinUltix Pro.
+## 💡 Pro Tip: Overriding Motherboard BIOS OEM Keys (`ei.cfg`)
 
-## 👨‍💻 Author & Ecosystem
-Developed by Firever — Creator of WinUltix Pro and the Ultix system optimization ecosystem.
+If you are installing Windows on a laptop or pre-built machine with an embedded Windows Home OEM key in the UEFI/BIOS, Windows Setup will automatically skip the edition selection screen and force Windows Home.
 
-## ☕ Coffee
-Project is, and will be, free of charge. Instead, if you like it, you can buy me a coffee.<br>
-https://buymeacoffee.com/firever<br>
+To unlock the full Windows Edition selection menu (Home / Pro / Education):
+
+1. Copy the `ei.cfg` file from the `/Optional/` folder in this repository.
+2. Paste it into the `\sources\` directory on your bootable USB drive (`USB_DRIVE:\sources\ei.cfg`).
+
+---
+
+## 🛡️ Compatibility, Anti-Cheat & Reversibility
+
+* **Supported OS Versions:** Tested and verified on **Windows 11 (24H2, 25H2, and 26H2)** and **Windows 10 (22H2)** — Home & Pro.
+* **100% Anti-Cheat Compatible:** I do not patch kernel binaries, strip root certificates, or break NTFS/WinSxS integrity. Fully compatible with kernel-level anti-cheats (Riot Vanguard, EasyAntiCheat, BattlEye, Ricochet).
+* **WinUltix Pro Integration:** Need to re-enable the Print Spooler, restore a service, or install an optional Windows capability later via the `FOD-Defroster`? Manage everything seamlessly with **[WinUltix Pro](https://github.com/Firever-ultix)**.
+
+---
+
+## 👨‍💻 Author
+
+Engineered by **Firever** — Creator of **WinUltix Pro** and the **Ultix** Windows optimization ecosystem.
+
+## ☕ Support the Project
+
+AutoUltixed is—and will always remain—100% free and open-source. If my tools saved you time or boosted your rig's performance, you can buy me a coffee:
+
+
+👉 **[https://buymeacoffee.com/firever](https://buymeacoffee.com/firever)**
+
+
 Thank you!
